@@ -21,9 +21,31 @@ function sendChat() {
     http1.open("GET", "sendChat.php?name=" + name + "&password=" + password + "&message=" + message, true);
     http1.send();
 }
+
+function getChat() {
+    var listenName = document.getElementById("listenName").value;
+
+    if (listenName == "") {
+        return;
+    }
+
+    var http2 = new XMLHttpRequest();
+    http2.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            document.getElementById("chatDisplay").value = this.responseText;
+        }
+    };
+    http2.open("GET", "getChat.php?name=" + listenName, true);
+    http2.send();
+}
+
+function autoListen() {
+    getChat();
+    setTimeout(autoListen, 2000);
+}
 </script>
 </head>
-<body>
+<body onload="autoListen()">
 <h2>Simple Chat</h2>
 
 <h3>Current Names in the Chat Table</h3>
@@ -60,7 +82,7 @@ mysqli_close($con);
 <form>
 <label>Name of the person to listen to:</label>
 <input type="text" id="listenName">
-<input type="button" value="Listen">
+<input type="button" value="Listen" onclick="getChat()">
 <br>
 <textarea id="chatDisplay" rows="5" cols="50" readonly></textarea>
 </form>
