@@ -6,6 +6,22 @@ include "db.php";
 <head>
 <meta charset="UTF-8">
 <title>Simple Chat</title>
+<script>
+function sendChat() {
+    var name = document.getElementById("name").value;
+    var password = document.getElementById("password").value;
+    var message = document.getElementById("message").value;
+
+    var http1 = new XMLHttpRequest();
+    http1.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            document.getElementById("warning").innerHTML = this.responseText;
+        }
+    };
+    http1.open("GET", "sendChat.php?name=" + name + "&password=" + password + "&message=" + message, true);
+    http1.send();
+}
+</script>
 </head>
 <body>
 <h2>Simple Chat</h2>
@@ -35,9 +51,9 @@ mysqli_close($con);
 <br>
 <label>Your Chat Message:</label>
 <br>
-<textarea id="message" rows="5" cols="50"></textarea>
+<textarea id="message" rows="5" cols="50" onkeyup="sendChat()"></textarea>
 <br>
-<span id="warning"></span>
+<span id="warning" style="color: red;"></span>
 </form>
 
 <h3>Listen to a Chat</h3>
